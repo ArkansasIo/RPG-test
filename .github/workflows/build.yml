@@ -1,0 +1,50 @@
+# This workflow will do a clean install of node dependencies, cache/restore them, build the source code and run tests across different versions of Node.js.
+
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node-version: [ 24.x, 25.x ]
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+      - run: npm ci
+      - name: Set up Python audio renderer
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install audio renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check numpy
+      - name: Generate all missing game audio assets
+        run: python3 tools/audio/gen_audio.py --missing
+      - name: Build
+        run: npm run build
+      - name: Verify MySQL backend Docker image and runtime imports
+        run: docker build --file server/mysql/Dockerfile --tag aelmoor-mysql-backend:test .
+      - name: Validate online server Compose configuration
+        env:
+          DB_PASSWORD: ci-test-password
+          MYSQL_ROOT_PASSWORD: ci-test-root-password
+          GBQ_WORLD_SECRET: ci-test-world-secret-which-is-longer-than-thirty-two-characters
+        run: docker compose --profile worlds config --quiet
+      - name: Run tests
+        run: npm run test
+      - name: Run realm server tests
+        run: npm run test:server
