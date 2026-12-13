@@ -1,0 +1,162 @@
+# Changelog
+
+Lanterns of Aelmoor, by ArkansasIo. Built on the Arklight Engine.
+
+## 1.8.0
+
+* **Real multiplayer, no server:** connect browser to browser by swapping an INVITE code and a
+  REPLY code (WebRTC), or open a local room across tabs. Up to four players.
+* See other players on the map with name tags and emotes; chat; party up so each other's
+  heroes fight beside you with their real stats; send gold; duel for arena rating.
+
+## 1.7.0
+
+* **Talent trees:** Offense, Defense and Utility, 5 tiers of 3 talents with 3 ranks each;
+  points from levels; respec in towns.
+* **Pets:** 40 collectible pets (common to legendary) from drops, eggs and the login calendar.
+  The summoned pet follows thee on the map, levels to 25 and grants a growing bonus.
+* **Wardrobe:** change thy hero look, dye armour and weapon glow (12 dyes), show another weapon
+  class, hide the shield.
+* **Gear loadouts:** save and swap four equipment sets.
+* **Daily login calendar:** 28 days of rewards with streak bonuses.
+* **Leaderboards:** six boards against simulated rivals.
+
+## 1.6.0
+
+* **90 spell schools** in 9 classes (Elemental, Divine, Shadow, Nature, Arcane, Mind, Blood,
+  Celestial, Primal). Each school has an element, a primary stat, two substats and three
+  spells (NOVICE, ADEPT, MASTER): 270 spells across 5 types (damage, healing, enhance, curse,
+  control) and 22 subtypes.
+* Attune up to three schools; their spells join the battle SPELL menu and cost MP. Casting
+  levels a school from 1 to 30, unlocks its higher ranks, and grants its substats for good.
+
+## 1.5.0
+
+* **SKYREACH, the floating fortress:** an island castle drifting over the heart of Aelmoor,
+  drawn in the sky with its shadow below. The sky anchor lifts thee up to 50 floors in five
+  tiers (verdant, sunscorched, frozen, crystal, starfall), from level 16 to 720. Every floor
+  has a sky-town (gatekeeper, inn, merchant, herald), open fields and a labyrinth with a
+  guardian on the stairs up. Every tenth guardian is a tier lord with a title; floor 50 holds
+  the Sky Sovereign.
+* **18 world towers:** the tower instances now stand on the world map as spires with wardens,
+  6-11 floors each and a boss on top.
+* **125 material classes:** mineral, botanical, creature, arcane and refined classes, 5
+  subclasses each, 5 grades each. They come from gathering, monsters and bosses; refine,
+  transmute and forge gear from them in the new MATERIAL CODEX.
+
+## 1.4.0
+
+* **Boss mechanics:** every boss has 2-6 mechanics chosen from its name: PHASES, ENRAGE,
+  CRUSHING BLOW (GUARD to take 35%, or stun it while it charges), BARRIER, LIFE DRAIN and
+  FRENZY. Their state shows above the boss in battle.
+* **World events:** invasions, rift storms, caravans, treasure rushes and blood moons come to
+  one region at a time on the in-game clock. Each has a shared goal, with gold, XP and Valor
+  paid by contribution tier.
+* **WANTED board:** three named elites a day, each hiding in a region's fights, with bounties.
+* **Faction services:** reputation from fighting in a faction's region, tabards to champion a
+  faction anywhere, quartermasters with standing-gated gear and titles, and vendor discounts
+  in the faction's towns.
+* **Guild:** found a guild, recruit and rank members, level it to 25 for 12 perks, keep a
+  guild bank, and finish weekly goals; guildmates earn XP while thou art away.
+* **Housing:** a house in any town with a bedroom (rest and WELL RESTED), a garden and a
+  workshop (daily materials) and a trophy hall (damage from bosses slain).
+* **Mailbox** for rewards, and an **adventure journal** with every instance boss's mechanics,
+  role tips, loot and lockouts.
+
+## 1.3.0
+
+* **Open-world party:** travel with up to three allies. They follow thee on the map with
+  their own looks and gear, fight beside thee in every battle, and add 10% experience each.
+  Foes grow tougher to match.
+* **Group Finder:** a daily board of adventurers looking for a party (tanks, healers and
+  damage dealers), plus thy hired companions. QUICK PARTY fills a balanced party at once.
+* **Group content:** dungeons for 4 (or 6), trials and towers for 6 (or 4 or 12), and raids
+  for 12 (or 6). The finder seats 1-2 tanks, 1-3 healers and the rest damage dealers around
+  thy own role, with a ready check on item level.
+* **Group battles:** tanks draw the foe's attacks, healers mend thee and the group, damage
+  dealers strike every round, bosses cleave anyone who misses the mechanic. Allies can be
+  knocked out; if all fall thou fightest on alone. The battle screen shows every member's
+  health.
+* **Rewards:** Valor for each clear, a need/greed roll on the boss's drop with better rarity
+  in bigger groups, and adventurers who may become friends to invite again.
+* The other adventurers are simulated: the game runs in the browser with no server.
+* **Soundtrack:** 42 music tracks (31 new): a theme for each region, night and riding themes,
+  port, mountain, desert and village towns, cave, crypt, ruin, ice, fire and sunken dungeons,
+  the Gatehall, group dungeons, raids, trials, the tower and rifts, and battle themes for
+  night, the arena, raid bosses, arch-bosses and the Dusk King. New tracks stream in after the
+  title screen; a similar track plays until one has loaded.
+* **Sound:** 24 new sound effects and 3 new jingles (level up, quest complete, achievement),
+  cued by events and by menu messages.
+* **Audio settings:** master, music and effects volume, mute, a Music Room of every track
+  heard, and a sound test (ADVENTURER > AUDIO & MUSIC). Settings are kept in the browser.
+
+## 1.2.0
+
+* **Gear on the hero:** the map sprite now shows the worn weapon (shaped by weapon family:
+  blades, heavy blades, axes and hammers, polearms, claws, bows, staves), the armour (metal
+  by tier, shoulder plates from tier 6, a crest from tier 10, rarity trim) and the shield.
+* **Menus:** every menu and submenu sizes itself to its longest entry. ENTER opens the
+  ADVENTURER menu while walking and confirms in menus and dialogs, alongside Z.
+* **Combat modes:** turn-based or real-time (active time battle), with gauges driven by
+  agility and haste, three speeds and auto-battle.
+* **Stances:** Balanced, Aggressive and Defensive.
+* **Fury:** a gauge that fills in battle and unleashes EMBER BURST, which strikes for triple
+  damage and cleanses debuffs.
+* **Foe debuffs:** monsters inflict burning, venom, frostbite, bleeding, weakness or shock.
+* **Battle display:** the time and Fury gauges, plus buffs and debuffs, are shown during battle.
+
+* **Rarity:** grades 1-9 (Poor to Divine) on every gear piece, with a colour for each. Rarity
+  scales stats, item level and price. Drops, crafts and vendor stock roll it.
+* **Inventory:** a pack of 40-100 pieces, with a rarity filter and categories for items,
+  materials, gems, runes, boonstones and supplies.
+* **Bank and vault:** a Banker in every town and village. The bank pays daily interest, and
+  the vault is shared across towns, with up to 6 tabs.
+* **Vendors:** daily rarity-graded stock from weaponsmiths and armourers, item merchants with
+  supplies and pack upgrades, selling, sell-all-Poor, and buyback.
+
+## 1.1.1
+
+* **Fix:** the game no longer sticks on "Loading..." in browsers that cannot decode a sound,
+  such as Safari before 18.4, which has no OGG support. The engine's loader waited forever
+  for any sound that failed to decode.
+  * Sounds now load separately, using AAC (.m4a) copies where OGG is unsupported.
+  * A sound that fails is skipped.
+  * Sounds that are still loading after 15 seconds finish in the background.
+* **Loading screen:** if loading stalls, the screen now names the files it is waiting for, and
+  shows any startup error instead of hanging silently.
+
+## 1.1.0
+
+* **Weapon mastery:** levels 1-200 for every weapon class, a point tree (three branches,
+  twelve nodes, 20 ranks each), specializations at 50, 100, 150 and 200, and a respec.
+* **Trading:**
+  * Valor from PvE content and Honor from the PvP arena, with a vendor for each and an exchange
+  * a daily market stocked by simulated players, with listings, sales over time and a mailbox
+  * trade codes for player-to-player trading
+* **PvP arena:** eight daily rivals with stats matched to the hero, Elo rating, ranks from
+  Bronze to Champion, and losses that are yields rather than deaths.
+
+## 1.0.0
+
+* **Branding:** ArkansasIo studio card and Arklight Engine splash, plus version and build info
+  on the title screen, the ABOUT screen, the page footer and the console.
+* **Campaign:** 66 acts: 12 base acts and 9 expansions of 6 acts. There are 420 main quests
+  and 1,272 side quests, with a quest log and act titles.
+* **D20 combat:** optional rules in SRD 5.2.1 style: attack rolls against AC, saving throws,
+  advantage and a death save.
+* **Power:** item levels, combat power, and recommended power on all content.
+* **World map:** a biome view, category filters, a legend and place details. The 90
+  instance gates now stand in the world.
+* **Rifts:** normal and timed greater rifts, tiers 1-150.
+* **Forge:** tempering, masterworking and salvage, plus a rune forge and boonstones.
+* **Professions:** WoW-style, 8 primary and 3 gathering.
+* **Bosses:** 90 zone bosses and 14 biome arch-bosses.
+
+## 0.9.x (earlier work, merged in PR #3)
+
+* **Levels:** levels 1-720 in 12 tiers, paragon stat growth and Tower ascensions.
+* **Saves:** character creation, 5 save slots, Continue / Load / Delete.
+* **World:** the Aelmoor world, with 6 kingdoms, 12 regions, 90 zones and 270 sub-zones.
+* **Instances:** Gatehall instances and the Tower of Trials.
+* **Gear and controls:** 12-slot gear, skill cores, weapon mastery, day and night, and
+  rebindable keys.
