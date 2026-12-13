@@ -1,0 +1,17 @@
+.idea/
+*.iml
+build/
+coverage/
+node_modules
+.tmp
+dist
+Thumbs.db
+.claude/settings.local.json
+__pycache__/
+server/data/
+itch/
+
+# Local deployment secrets; keep the committed example template visible.
+.env
+.env.*
+!.env.online.example
