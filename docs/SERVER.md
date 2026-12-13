@@ -1,0 +1,79 @@
+# MySQL realm server
+
+The optional Node.js backend in `server/mysql/` provides online accounts, cloud saves, health
+and realm endpoints, and authenticated WebSocket room-message relay. The relay is not an
+authoritative game server: movement, combat, party stats, raid results, and local saves remain
+client-controlled.
+
+## Run locally
+
+Requirements: Docker with Compose, Node.js 22+, and npm.
+
+```sh
+npm ci
+npm run build
+cp .env.example .env
+```
+
+Replace both example passwords in `.env`, then start the MySQL database and API:
+
+```sh
+docker compose up --build
+```
+
+The game and API are available at `http://127.0.0.1:8787`. MySQL is published only on
+`127.0.0.1:3306`; Compose persists its data in the `aelmoor-mysql` volume. Stop the services
+with `docker compose down`; use `docker compose down -v` only when intentionally deleting the
+database volume.
+The local Compose network enables MySQL public-key retrieval for its unencrypted internal
+connection. For a hosted database, configure TLS with `DB_SSL=1` and a trusted server
+certificate; the retrieval option is disabled whenever TLS is enabled.
+
+For Vite development against this local backend, set the API origin before starting Vite:
+
+```sh
+VITE_REALM_URL=http://127.0.0.1:8787 npm run dev
+```
+
+## Host the backend
+
+Deploy the container behind an HTTPS reverse proxy and keep MySQL private on a persistent
+volume. Set `DB_PASSWORD` and `MYSQL_ROOT_PASSWORD` to different strong secrets. Set
+`ALLOWED_ORIGINS` to the exact browser origins that should access the API, comma-separated.
+The WebSocket endpoint uses the same origin allowlist.
+
+When serving the browser game from another host, build it with the realm's public origin:
+
+```sh
+VITE_REALM_URL=https://realm.example.com npm run build
+```
+
+If the backend itself serves the game from `dist/`, leave `VITE_REALM_URL` unset so the
+browser uses the current origin. A static itch.io or GitHub Pages build must use an HTTPS
+realm URL; browsers block insecure HTTP connections from HTTPS pages.
+
+## API and multiplayer
+
+The MySQL API currently exposes:
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/health` | Backend identity, account count, and connected player count |
+| GET | `/api/realms` | The single configured realm |
+| POST | `/api/register`, `/api/login` | Create an account or start a session |
+| POST | `/api/logout` | End the authenticated session |
+| GET | `/api/me` | Account details and filled save-slot summaries |
+| GET | `/api/saves` | List the three cloud-save slots |
+| GET / PUT / DELETE | `/api/saves/0..2` | Read, write, or delete an authenticated cloud save |
+| WebSocket | `/ws` | Authenticated relay for room messages |
+
+Use the in-game **ONLINE** menu to register or sign in, and **MULTIPLAYER → JOIN REALM ROOM**
+to connect to a room. Everyone joining the same room name meets in that room. The service
+validates sessions, room identifiers, frame size, message rate, and player hello messages; it
+does not validate the game messages as authoritative world state. Rooms are held in memory and
+are cleared when the backend restarts.
+
+Passwords are hashed with scrypt; the database stores a digest of each bearer session token.
+Cloud saves are limited to 1 MiB per slot. The MySQL server is separate from the legacy
+JSON-backed `server/server.cjs` server and does not provide its extra endpoints. In particular,
+neither implementation currently provides authoritative MMORPG simulation.
